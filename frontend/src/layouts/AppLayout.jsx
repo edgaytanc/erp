@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
 
+import { PwaReloadPrompt } from "../components/common/PwaReloadPrompt";
 import { AppHeader } from "../components/layout/AppHeader";
 import { AppSidebar } from "../components/layout/AppSidebar";
 import { ErrorBoundary } from "../components/feedback/ErrorBoundary";
@@ -36,6 +37,7 @@ export function AppLayout() {
           </ErrorBoundary>
         </main>
       </div>
+      <PwaReloadPrompt />
     </div>
   );
 }
