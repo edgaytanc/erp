@@ -35,6 +35,37 @@ export default defineConfig({
       },
       workbox: {
         cleanupOutdatedCaches: true,
+        globPatterns: ["**/*.{js,css,html,ico,png,svg}"],
+        runtimeCaching: [
+          {
+            urlPattern: /^.*\/api\/(inventory|config)\/.*/,
+            method: "GET",
+            handler: "StaleWhileRevalidate",
+            options: {
+              cacheName: "erp-api-cache",
+              expiration: {
+                maxEntries: 100,
+                maxAgeSeconds: 604800,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+          {
+            urlPattern: /^.*\/api\/sales\/.*/,
+            method: "POST",
+            handler: "NetworkOnly",
+            options: {
+              backgroundSync: {
+                name: "sales-sync-queue",
+                options: {
+                  maxRetentionTime: 1440,
+                },
+              },
+            },
+          },
+        ],
       },
     }),
   ],
